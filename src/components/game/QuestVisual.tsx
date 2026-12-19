@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { QuestProject } from "@/data/portfolioData";
-import { useGame } from "@/components/game/GameContext";
 import {
   Lock,
   ShieldAlert,
@@ -20,7 +19,6 @@ export function QuestVisual({
   project: QuestProject;
   className?: string;
 }) {
-  const { gameScreenshot } = useGame();
   const [imgFailed, setImgFailed] = useState(false);
   const [imgLoaded, setImgLoaded] = useState(false);
 
@@ -70,9 +68,9 @@ export function QuestVisual({
     );
   }
 
-  // 2. PORTFOLIO QUEST: Use Live 3D WebGL Game Screenshot (with /game-screenshot.svg fallback!)
+  // 2. PORTFOLIO QUEST: Interactive DOM Platformer preview
   if (project.visualTheme === "portfolio") {
-    const gameSrc = gameScreenshot || "/game-screenshot.svg";
+    const gameSrc = "/game-screenshot.svg";
     return (
       <div
         className={`relative w-full h-full flex flex-col overflow-hidden bg-[#080d21] ${className}`}
@@ -80,14 +78,14 @@ export function QuestVisual({
         <div className="flex items-center justify-between bg-[#090d1f] px-3 py-1.5 border-b border-white/10 text-[10px] font-mono text-cyan-300">
           <span className="inline-flex items-center gap-1.5">
             <Gamepad2 className="h-3 w-3 text-cyan-400" />
-            INTERACTIVE DOM PLATFORMER PORTFOLIO
+            INTERACTIVE DOM PLATFORMER
           </span>
           <span className="text-emerald-400">60FPS ENGINE</span>
         </div>
         <div className="relative flex-grow overflow-hidden">
           <img
             src={gameSrc}
-            alt="3D Interactive RPG Portfolio World"
+            alt="Interactive DOM Platformer Portfolio Preview"
             className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
         </div>
