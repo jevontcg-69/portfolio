@@ -75,13 +75,13 @@ export function Timeline() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-              Act II • Career Progression &amp; Academic Foundation
+              Experience &amp; Education
             </span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-2">
-              From Intern to Leading Enterprise Transformation
+              Career Progression
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Within 7 months of entering renewable energy as a Software Developer Intern, I was entrusted to lead Digital Project Management—while expanding into independent systems consulting.
+              Click any role to expand key deliverables and before-vs-after operational impact.
             </p>
           </div>
 
@@ -175,51 +175,16 @@ export function Timeline() {
                       )}
                     </div>
 
-                    <p className="text-sm text-slate-300/85 mt-3 leading-relaxed">
+                    <p className="text-sm text-slate-300/85 mt-2.5 leading-relaxed line-clamp-2">
                       {item.summary}
                     </p>
 
-                    {/* Interactive Story Toggle: The Chaos Before vs. The System After */}
-                    {hasLens && (
-                      <div
-                        onClick={(e) => toggleLens(e, item)}
-                        className={`mt-4 rounded-xl border p-3.5 transition-all ${
-                          activeLens === "before"
-                            ? "border-rose-400/35 bg-rose-950/25"
-                            : "border-emerald-400/35 bg-emerald-950/25"
-                        }`}
-                      >
-                        <div className="flex items-center justify-between gap-2 mb-1">
-                          <span
-                            className={`font-mono text-[10px] font-extrabold uppercase tracking-wider ${
-                              activeLens === "before"
-                                ? "text-rose-300"
-                                : "text-emerald-300"
-                            }`}
-                          >
-                            {activeLens === "before"
-                              ? "⚠ THE CHALLENGE WALKED INTO"
-                              : "✓ THE TRANSFORMATION DELIVERED"}
-                          </span>
-                          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-cyan-300 hover:underline">
-                            <ArrowRightLeft className="h-3 w-3" />
-                            Flip Before / After
-                          </span>
-                        </div>
-                        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
-                          {activeLens === "before"
-                            ? item.chaosBefore
-                            : item.orderAfter}
-                        </p>
-                      </div>
-                    )}
-
                     {item.loot.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-4">
+                      <div className="flex flex-wrap gap-2 mt-3.5">
                         {item.loot.map((pill) => (
                           <span
                             key={pill}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-400/25 font-mono text-[11px] font-semibold text-amber-200"
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-400/25 font-mono text-[11px] font-semibold text-cyan-200"
                           >
                             {pill}
                           </span>
@@ -228,24 +193,60 @@ export function Timeline() {
                     )}
 
                     <AnimatePresence>
-                      {isExpanded && item.highlights.length > 0 && (
+                      {isExpanded && (item.highlights.length > 0 || hasLens) && (
                         <motion.div
                           initial={{ opacity: 0, height: 0 }}
                           animate={{ opacity: 1, height: "auto" }}
                           exit={{ opacity: 0, height: 0 }}
                           className="overflow-hidden"
                         >
-                          <ul className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
-                            {item.highlights.map((bullet, bIdx) => (
-                              <li
-                                key={bIdx}
-                                className="text-sm text-slate-200/90 flex items-start gap-2.5 leading-relaxed"
-                              >
-                                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0" />
-                                <span>{bullet}</span>
-                              </li>
-                            ))}
-                          </ul>
+                          {hasLens && (
+                            <div
+                              onClick={(e) => toggleLens(e, item)}
+                              className={`mt-4 rounded-xl border p-3.5 transition-all ${
+                                activeLens === "before"
+                                  ? "border-rose-400/35 bg-rose-950/25"
+                                  : "border-emerald-400/35 bg-emerald-950/25"
+                              }`}
+                            >
+                              <div className="flex items-center justify-between gap-2 mb-1">
+                                <span
+                                  className={`font-mono text-[10px] font-extrabold uppercase tracking-wider ${
+                                    activeLens === "before"
+                                      ? "text-rose-300"
+                                      : "text-emerald-300"
+                                  }`}
+                                >
+                                  {activeLens === "before"
+                                    ? "Before — Operational Challenge"
+                                    : "After — System Delivered"}
+                                </span>
+                                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-cyan-300 hover:underline">
+                                  <ArrowRightLeft className="h-3 w-3" />
+                                  Toggle Before / After
+                                </span>
+                              </div>
+                              <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                {activeLens === "before"
+                                  ? item.chaosBefore
+                                  : item.orderAfter}
+                              </p>
+                            </div>
+                          )}
+
+                          {item.highlights.length > 0 && (
+                            <ul className="mt-4 pt-4 border-t border-white/10 space-y-2">
+                              {item.highlights.map((bullet, bIdx) => (
+                                <li
+                                  key={bIdx}
+                                  className="text-sm text-slate-200/90 flex items-start gap-2.5 leading-relaxed"
+                                >
+                                  <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0" />
+                                  <span>{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                          )}
                         </motion.div>
                       )}
                     </AnimatePresence>

@@ -1,6 +1,5 @@
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
-import { WorkflowSimulator } from "@/components/game/WorkflowSimulator";
 import { Timeline } from "@/components/sections/Timeline";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
@@ -14,7 +13,6 @@ export default function Home() {
       <StoryChapterRail />
       <Hero />
       <About />
-      <WorkflowSimulator />
       <Timeline />
       <Skills />
       <Projects />

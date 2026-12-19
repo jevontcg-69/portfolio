@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Compass } from "lucide-react";
 
 const STORY_CHAPTERS = [
-  { id: "about", act: "ACT I", title: "Physicist's Lens" },
-  { id: "journey", act: "ACT II", title: "Rise to Command" },
-  { id: "skills", act: "ACT III", title: "The Arsenal" },
-  { id: "projects", act: "ACT IV", title: "Quests & NDA Vault" },
-  { id: "achievements", act: "ACT V", title: "Honors & Comms" },
+  { id: "about", act: "01", title: "Approach" },
+  { id: "journey", act: "02", title: "Experience" },
+  { id: "skills", act: "03", title: "Capabilities" },
+  { id: "projects", act: "04", title: "Projects" },
+  { id: "achievements", act: "05", title: "Honors & Contact" },
 ];
 
 export function StoryChapterRail() {

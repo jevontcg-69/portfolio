@@ -60,13 +60,13 @@ export function Projects({ showAll = false }: { showAll?: boolean }) {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl">
             <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-              Act IV • Featured Deployments &amp; Confidential Enterprise Systems
+              Selected Work
             </span>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-2">
-              Public Platforms, R&amp;D Simulations &amp; NDA Deliveries
+              Projects &amp; Case Studies
             </h2>
             <p className="text-muted-foreground text-sm sm:text-base">
-              Publicly live websites &amp; open-source research feature live previews and code; internal enterprise &amp; private client platforms strictly redact UI and proprietary details under NDA.
+              Public platforms include live previews; enterprise client deployments redact UI under NDA.
             </p>
           </div>
 
@@ -128,7 +128,7 @@ export function Projects({ showAll = false }: { showAll?: boolean }) {
                   {project.title}
                 </h3>
 
-                <p className="text-sm text-slate-300/85 line-clamp-3 mb-4 leading-relaxed">
+                <p className="text-sm text-slate-300/85 line-clamp-2 mb-4 leading-relaxed">
                   {project.summary}
                 </p>
 
@@ -155,7 +155,7 @@ export function Projects({ showAll = false }: { showAll?: boolean }) {
 
                 {/* Tech Stack */}
                 <div className="flex flex-wrap gap-1.5 mb-5">
-                  {project.tech_stack.slice(0, 5).map((tech) => (
+                  {project.tech_stack.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
                       className="px-2 py-0.5 text-[10px] font-medium rounded bg-white/5 text-slate-300 border border-white/10"
@@ -163,6 +163,11 @@ export function Projects({ showAll = false }: { showAll?: boolean }) {
                       {tech}
                     </span>
                   ))}
+                  {project.tech_stack.length > 4 && (
+                    <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-white/5 text-slate-400 border border-white/10">
+                      +{project.tech_stack.length - 4}
+                    </span>
+                  )}
                 </div>
 
                 {/* Card Footer Actions */}

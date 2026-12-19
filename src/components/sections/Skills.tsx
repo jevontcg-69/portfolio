@@ -25,13 +25,13 @@ export function Skills() {
       <div className="container px-4 md:px-6 mx-auto relative z-10">
         <div className="max-w-3xl mb-12">
           <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-            Act III • Core Competencies &amp; Technical Stack
+            Capabilities
           </span>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-3">
-            Project Management, Systems Analysis &amp; Engineering
+            Core Competencies &amp; Stack
           </h2>
-          <p className="text-muted-foreground">
-            Click any competency node to inspect proficiency, practical execution, and the production deployments where it was applied.
+          <p className="text-muted-foreground text-sm sm:text-base">
+            Select any skill to inspect practical scope and production deployments.
           </p>
         </div>
 

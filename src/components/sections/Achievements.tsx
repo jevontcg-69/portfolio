@@ -61,13 +61,13 @@ export function Achievements() {
       <div className="container px-4 md:px-6 mx-auto">
         <div className="max-w-3xl mb-14">
           <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
-            Act V • Honors, Scholarships &amp; Leadership
+            Recognition
           </span>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-3">
-            Milestones, Academic Awards &amp; Leadership
+            Honors, Scholarships &amp; Leadership
           </h2>
-          <p className="text-muted-foreground">
-            Enterprise cost-optimization impact, university academic scholarships, and multi-year organizational leadership.
+          <p className="text-muted-foreground text-sm sm:text-base">
+            Selected enterprise impact, academic distinctions, and leadership roles.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export function Achievements() {
                 <p className="text-xs font-medium text-cyan-300/80 mb-3">
                   {trophy.issuer}
                 </p>
-                <p className="text-sm text-slate-300/85 leading-relaxed">
+                <p className="text-sm text-slate-300/85 leading-relaxed line-clamp-2">
                   {trophy.description}
                 </p>
               </div>

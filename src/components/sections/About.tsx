@@ -11,7 +11,6 @@ import {
   Code2,
 } from "lucide-react";
 import { useGame } from "@/components/game/GameContext";
-import { CharacterSheetCard } from "@/components/sections/Hero";
 
 interface DialogueTopic {
   id: string;
@@ -25,44 +24,44 @@ interface DialogueTopic {
 const DIALOGUE_TOPICS: DialogueTopic[] = [
   {
     id: "physics-to-pm",
-    prompt: "How does a B.Sc. (Hons) in Physics make you a stronger Project Manager & Systems Analyst?",
-    tag: "Origin Lore",
+    prompt: "How does a Physics degree translate to Project Management & Systems Analysis?",
+    tag: "Methodology",
     answer:
-      "Physics trained me to strip noisy, complex systems down to first principles. Whether modeling Hybrid PV-Diesel microgrids in SIMULINK or mapping workflows across 7 solar departments, I treat operational bottlenecks like physical constraints—quantify the friction, design a clean architecture, and validate with measurable UAT criteria.",
-    takeaway: "First-principles decomposition → zero-fluff system specs.",
+      "Physics trained me to reduce complex, noisy operations to first principles. Whether modeling microgrids in SIMULINK or aligning 7 solar departments in UAT, I quantify the bottleneck first, design a lean system spec, and validate against measurable KPIs.",
+    takeaway: "First-principles decomposition → lean, measurable specifications.",
     icon: <Atom className="h-5 w-5 text-cyan-400" />,
   },
   {
     id: "erp-30k",
-    prompt: "How did you save over RM 30,000 during the Odoo 17 ERP delivery?",
-    tag: "Cost Defense",
+    prompt: "How did you save RM 30,000+ on the Odoo 17 ERP rollout?",
+    tag: "Cost Governance",
     answer:
-      "Before approving third-party vendor quotes, I audited every requested customization against actual ground-level workflows. Many requests were symptoms of broken manual habits rather than genuine ERP gaps. By re-engineering the process first and building targeted Odoo 17 modules in-house, we avoided over RM30,000 in external licensing and customization bloat.",
-    takeaway: "Audit the process before writing the check—or the code.",
+      "I audited every vendor customization request against actual ground-level workflows before approving spend. By fixing broken manual habits first and building targeted Odoo 17 modules in-house, we eliminated RM 30,000+ in external add-on costs.",
+    takeaway: "Audit the workflow before approving vendor scope.",
     icon: <ShieldAlert className="h-5 w-5 text-emerald-400" />,
   },
   {
     id: "team-adoption",
-    prompt: "How do you get field & ops teams to actually leave WhatsApp and Google Sheets?",
-    tag: "Adoption Strategy",
+    prompt: "How do you drive 100% adoption across field and operations teams?",
+    tag: "Change Management",
     answer:
-      "Tools fail when they create extra clicks for field teams. When I built our Centralized O&M Working Hub and Digital Operations PM App, I involved technicians and all 10 ops team members directly in UAT and automated their biggest pain point—site-visit PDF reports and weekly executive updates. Response speed jumped 70%+ and report prep time dropped 70%–80%.",
-    takeaway: "Eliminate the user's manual paperwork and 100% adoption follows.",
+      "I embed end-users directly into UAT and automate their most repetitive paperwork—like site-visit PDFs and weekly executive sheets. Removing manual friction drove 10/10 team adoption, +70% response speed, and 70–80% faster reporting.",
+    takeaway: "Remove manual paperwork and adoption takes care of itself.",
     icon: <Workflow className="h-5 w-5 text-violet-400" />,
   },
   {
     id: "fullstack-consulting",
-    prompt: "What end-to-end systems do you deliver as an Independent Consultant?",
-    tag: "Full-Stack Build",
+    prompt: "What do you deliver as an Independent Systems Consultant?",
+    tag: "End-to-End Delivery",
     answer:
-      "I handle the complete lifecycle—from stakeholder discovery and PostgreSQL schema design to React/Next.js frontends and Linux VPS deployment. Recent deliveries include Ultima Global Logistic's web & daily operations system, a Travel & Hospitality proforma invoicing platform, Harrison Labs Indonesia's brand site, and an RBAC Membership Management System.",
-    takeaway: "Business Analyst clarity + Full-Stack execution in one operator.",
+      "Full lifecycle ownership—from stakeholder discovery and PostgreSQL schema design to Next.js frontends and Linux VPS operations. Recent deliveries span freight logistics, hospitality invoicing, brand storefronts, and RBAC membership systems.",
+    takeaway: "Business Analyst clarity paired with full-stack execution.",
     icon: <Code2 className="h-5 w-5 text-amber-400" />,
   },
 ];
 
 export function About() {
-  const { mode, awardXp } = useGame();
+  const { awardXp } = useGame();
   const [selectedId, setSelectedId] = useState<string>(DIALOGUE_TOPICS[0].id);
 
   const activeTopic =
@@ -84,13 +83,13 @@ export function About() {
           transition={{ duration: 0.45 }}
         >
           <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
-            Act I • Executive Origin &amp; Philosophy
+            Executive Approach
           </span>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-3">
-            Bridging Physics, Operations &amp; Enterprise Software
+            How I Solve Operational Bottlenecks
           </h2>
-          <p className="text-muted-foreground text-base md:text-lg">
-            Before managing ERP rollouts or leading 7-department UATs, my training began in Physics laboratories—learning to strip noisy real-world systems down to their governing equations. Select any question below to explore how that mindset drives my delivery today.
+          <p className="text-muted-foreground text-base">
+            Select a topic below to see how first-principles analysis translates into measurable business outcomes.
           </p>
         </motion.div>
 

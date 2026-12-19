@@ -107,15 +107,15 @@ export function CharacterSheetCard() {
 
       <div className="min-h-[235px]">
         {activeTab === "stats" && (
-          <div className="space-y-3.5">
+          <div className="space-y-4">
             {PROFILE_DATA.stats.map((stat) => (
-              <div key={stat.label} className="space-y-1">
+              <div key={stat.label} className="space-y-1.5">
                 <div className="flex justify-between text-xs">
                   <span className="font-semibold text-slate-200">
                     {stat.label}
                   </span>
                   <span className="font-mono font-bold text-cyan-300">
-                    {stat.value}/100
+                    {stat.value}%
                   </span>
                 </div>
                 <div className="h-2 w-full rounded-full bg-slate-800/90 overflow-hidden">
@@ -126,9 +126,6 @@ export function CharacterSheetCard() {
                     className={`h-full rounded-full bg-gradient-to-r ${stat.color}`}
                   />
                 </div>
-                <p className="text-[11px] text-slate-400 leading-snug">
-                  {stat.detail}
-                </p>
               </div>
             ))}
           </div>
@@ -182,13 +179,8 @@ export function CharacterSheetCard() {
       <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
         <span className="flex items-center gap-1.5">
           <Shield className="h-3.5 w-3.5 text-emerald-400" />
-          Physics First-Principles + Enterprise Delivery
+          First-Principles Physics · Enterprise Delivery
         </span>
-        {mode !== "clean" && (
-          <span className="font-mono text-[10px] text-cyan-400">
-            CLICK TABS FOR +XP
-          </span>
-        )}
       </div>
     </div>
   );
@@ -245,8 +237,9 @@ export function Hero() {
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
           <ModeToggleBar />
           {isPlatformer && (
-            <span className="font-mono text-[11px] text-cyan-200/90 bg-cyan-500/10 border border-cyan-400/30 px-3 py-1.5 rounded-xl backdrop-blur-sm">
-              ⚡ Playable Portfolio • <strong>A/D</strong> Move • <strong>Space</strong> 2x Jump • <strong>S</strong> Slam • Complete all 4 Missions below!
+            <span className="hidden md:inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-300 bg-white/[0.04] border border-white/10 px-3 py-1.5 rounded-xl">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+              Interactive mode active — move with <strong>A/D</strong> &amp; <strong>Space</strong>, or switch to Static CV anytime.
             </span>
           )}
         </div>
@@ -277,8 +270,8 @@ export function Hero() {
               </span>
             </h1>
 
-            <p className="text-base sm:text-lg text-slate-300/90 max-w-2xl leading-relaxed">
-              {PROFILE_DATA.summary}
+            <p className="text-base sm:text-lg text-slate-300/90 max-w-xl leading-relaxed">
+              Physics-trained Project Manager &amp; Systems Analyst turning fragmented manual operations into centralized ERP, O&amp;M, and full-stack platforms.
             </p>
 
             <div className="flex flex-wrap gap-3.5 pt-1">
