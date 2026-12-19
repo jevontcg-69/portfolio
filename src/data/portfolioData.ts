@@ -140,7 +140,7 @@ export const PROFILE_DATA = {
       rpgLabel: "TECH ARCHITECTURE",
       value: 92,
       color: "from-emerald-400 to-teal-500",
-      detail: "Odoo 17, PostgreSQL, AppSheet, React/Next.js, Python, Docker & VPS infrastructure.",
+      detail: "Odoo 17, Laravel, React/Next.js, n8n, Apps Script, PostgreSQL, Python & VPS.",
     },
     {
       label: "Physics & Quantitative Modeling",
@@ -286,10 +286,10 @@ export const SKILL_BRANCHES: SkillBranch[] = [
     nodes: [
       {
         id: "erp-lowcode",
-        name: "Odoo 17, AppSheet & Google Apps Script",
+        name: "Odoo 17, n8n & Google Apps Script",
         level: 94,
         tier: "Master",
-        description: "Enterprise ERP migration, custom module delivery, and rapid operational workflow automation.",
+        description: "Enterprise ERP migration, Odoo Helpdesk integration, custom module delivery, and automated workflow pipelines with n8n and Apps Script.",
         usedIn: ["Enterprise Solar & Odoo 17 ERP (NDA)", "Centralized O&M Working Hub (NDA)"],
       },
       {
@@ -298,15 +298,15 @@ export const SKILL_BRANCHES: SkillBranch[] = [
         level: 91,
         tier: "Expert",
         description: "Production relational backends, Row-Level Security, and automated daily database backup pipelines.",
-        usedIn: ["Travel & Hospitality Ops Platform (NDA)", "3D Interactive RPG Portfolio", "Membership Management System (NDA)"],
+        usedIn: ["Travel & Hospitality Ops Platform (NDA)", "Interactive DOM Platformer Portfolio", "Membership Management System (NDA)"],
       },
       {
         id: "web-react",
-        name: "React, Next.js, Three.js & TypeScript",
+        name: "Laravel, React, Next.js & TypeScript",
         level: 90,
         tier: "Expert",
-        description: "High-performance corporate platforms, interactive 3D WebGL experiences, and operational web applications.",
-        usedIn: ["Ultima Global Logistic", "Harrison Labs Showcase", "3D Interactive RPG Portfolio"],
+        description: "Full-stack web applications with Laravel and Next.js, high-performance corporate portals, and operational dashboards.",
+        usedIn: ["Ultima Global Logistic", "Harrison Labs Showcase", "Interactive DOM Platformer Portfolio"],
       },
       {
         id: "python-bi",
@@ -493,22 +493,22 @@ export const QUEST_PROJECTS: QuestProject[] = [
     ndaNotice:
       "Protected under Enterprise NDA — User interfaces, internal database schemas, and proprietary operational workflows cannot be publicly disclosed.",
     summary:
-      "Architected and deployed an all-in-one internal operational platform replacing fragmented WhatsApp and email coordination—accelerating customer response speed by 70%+ and eliminating manual reporting.",
+      "Architected and deployed an all-in-one internal O&M platform integrated with the Odoo Helpdesk Ticketing system—replacing fragmented WhatsApp/email coordination and accelerating customer response speed by 70%+.",
     description:
-      "High-level public summary: Replaced ad-hoc communication channels with a centralized internal operations hub unifying ticketing, scheduling, safety/calibration tracking, and automated reporting. UI screenshots and internal logic are withheld under confidentiality policy.",
+      "High-level public summary: Replaced ad-hoc communication channels with a centralized internal O&M hub integrated directly with Odoo Helpdesk Ticketing, unifying ticket routing, scheduling, safety/calibration tracking, and automated reporting. UI screenshots and internal schemas are withheld under confidentiality policy.",
     challenge:
-      "Moving high-volume field and back-office operations off scattered messaging threads to improve customer response speed and resource allocation visibility.",
+      "Moving high-volume field and back-office operations off scattered messaging threads and into a unified ticketing and dispatch pipeline.",
     architecture: [
-      "UI screens, field forms & internal schemas withheld under NDA",
-      "Verified public outcome: 70%+ faster customer response speed",
-      "Verified public outcome: Eliminated manual site-visit reporting",
+      "Integrated O&M platform directly with Odoo Helpdesk Ticketing system",
+      "Automated workflow orchestration via n8n & Google Apps Script (UI & schemas withheld under NDA)",
+      "Verified public outcome: 70%+ faster customer response speed & zero manual reporting",
     ],
     impactLoot: [
       "70%+ Faster Response",
-      "Zero Manual Reporting",
+      "Odoo Helpdesk Sync",
       "NDA Protected UI",
     ],
-    tech_stack: ["Enterprise App Platform", "Workflow Automation", "SQL", "RBAC"],
+    tech_stack: ["Odoo Helpdesk", "n8n", "Google Apps Script", "SQL", "RBAC"],
     image_url: null,
     visualTheme: "nda",
     demo_link: null,

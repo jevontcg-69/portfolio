@@ -21,11 +21,11 @@ import { useGame } from "@/components/game/GameContext";
 type CardTab = "stats" | "loadout" | "languages";
 
 const EQUIPPED_LOADOUT = [
-  { slot: "ERP Core", item: "Odoo 17 & AppSheet", rarity: "Primary" },
+  { slot: "ERP Core", item: "Odoo 17 & Helpdesk", rarity: "Primary" },
+  { slot: "Web Dev", item: "Laravel, React & Next.js", rarity: "Core" },
+  { slot: "Automation", item: "n8n & Apps Script", rarity: "Core" },
   { slot: "Database", item: "PostgreSQL & SQL", rarity: "Core" },
-  { slot: "Frontend", item: "React, Next.js & Three.js", rarity: "Core" },
-  { slot: "Analytics", item: "Python & Power BI", rarity: "Core" },
-  { slot: "Automation", item: "Google Apps Script", rarity: "Active" },
+  { slot: "Analytics", item: "Python & Power BI", rarity: "Active" },
   { slot: "Infra", item: "Docker & Linux VPS", rarity: "Active" },
 ];
 

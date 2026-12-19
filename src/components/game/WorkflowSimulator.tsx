@@ -17,7 +17,7 @@ const MODULES: ImpactModule[] = [
     id: "om-hub",
     chaosDetail:
       "Technicians & dispatchers juggling site tickets, tool calibration, and safety forms across scattered chat threads.",
-    fixStack: "AppSheet • Google Apps Script • Client Portal",
+    fixStack: "Odoo Helpdesk • n8n • Google Apps Script",
     resolvedTitle: "Unified O&M Platform Online",
     resolvedDetail:
       "Ticketing, scheduling, safety checklists, tool calibration & automated site-visit reports centralized in one hub.",

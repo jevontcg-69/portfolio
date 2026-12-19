@@ -88,7 +88,7 @@ export default function ResumePage() {
                 Core Stack
               </div>
               <p className="text-xs text-slate-300/85 leading-relaxed">
-                Odoo 17, AppSheet, Google Apps Script, PostgreSQL, SQL, Python, Power BI, React/Next.js, Docker, VPS, MATLAB/SIMULINK.
+                Odoo 17 (incl. Helpdesk), Laravel, React/Next.js, n8n, Google Apps Script, PostgreSQL, SQL, Python, Power BI, Docker, VPS, MATLAB/SIMULINK.
               </p>
             </div>
           </div>
