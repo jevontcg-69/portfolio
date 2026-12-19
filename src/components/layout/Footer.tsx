@@ -14,11 +14,11 @@ export function Footer() {
           <div className="space-y-3">
             <Link href="/" className="flex items-center gap-2.5">
               <Image
-                src="/logo.png"
+                src="/headshot.png"
                 alt={PROFILE_DATA.name}
-                width={32}
-                height={32}
-                className="object-contain"
+                width={34}
+                height={34}
+                className="h-8 w-8 rounded-full object-cover border border-cyan-400/50 shadow-sm shadow-cyan-500/20"
               />
               <span className="text-lg font-bold">{PROFILE_DATA.name}</span>
             </Link>

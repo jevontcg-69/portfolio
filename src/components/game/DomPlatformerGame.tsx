@@ -1954,14 +1954,14 @@ export function DomPlatformerGame() {
         </div>
       )}
 
-      {/* Compact Bottom HUD + Expandable Missions Checklist */}
+      {/* Compact HUD + Expandable Missions Checklist (top on mobile so thumbs stay free, bottom on desktop) */}
       <div
         data-platformer-ignore
-        className="fixed bottom-3.5 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1.5 max-w-[96vw]"
+        className="fixed top-[70px] xl:top-auto xl:bottom-3.5 left-1/2 -translate-x-1/2 z-40 flex flex-col items-center gap-1.5 max-w-[96vw]"
       >
         {/* Expandable Mission Checklist Drawer */}
         {missionsOpen && (
-          <div className="w-[340px] max-w-[92vw] rounded-2xl border border-cyan-400/35 bg-[#080d22]/95 p-3.5 shadow-2xl backdrop-blur-xl">
+          <div className="order-2 xl:order-1 w-[340px] max-w-[92vw] rounded-2xl border border-cyan-400/35 bg-[#080d22]/95 p-3.5 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center justify-between pb-2 mb-2 border-b border-white/10">
               <span className="font-mono text-[10px] uppercase tracking-widest text-cyan-300 font-bold flex items-center gap-1.5">
                 <Target className="h-3.5 w-3.5" />
@@ -2008,11 +2008,11 @@ export function DomPlatformerGame() {
           </div>
         )}
 
-        {/* Slim Live Objective Directive Strip (1 line, crystal clear direction!) */}
+        {/* Slim Live Objective Directive Strip (Desktop) */}
         {nextMission && !missionsOpen && (
           <button
             onClick={() => setMissionsOpen(true)}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#080d22]/85 px-3 py-1 text-[11px] text-slate-200 shadow backdrop-blur-md hover:border-cyan-400/50 transition-colors cursor-pointer"
+            className="hidden xl:inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-[#080d22]/85 px-3 py-1 text-[11px] text-slate-200 shadow backdrop-blur-md hover:border-cyan-400/50 transition-colors cursor-pointer"
           >
             <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span className="font-mono text-[10px] text-cyan-300 font-bold">
@@ -2025,8 +2025,8 @@ export function DomPlatformerGame() {
           </button>
         )}
 
-        {/* Main Compact Control Bar */}
-        <div className="flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-cyan-400/35 bg-[#080d22]/92 px-3 py-1.5 shadow-2xl shadow-black/50 backdrop-blur-md">
+        {/* Main Compact Status & Control Bar */}
+        <div className="order-1 xl:order-2 flex flex-wrap items-center justify-center gap-1.5 rounded-2xl border border-cyan-400/35 bg-[#080d22]/92 px-2.5 sm:px-3 py-1.5 shadow-2xl shadow-black/50 backdrop-blur-md">
           {/* Hearts */}
           <span className="inline-flex items-center gap-0.5 rounded-lg bg-rose-500/10 border border-rose-400/30 px-2 py-1">
             {Array.from({ length: MAX_LIVES }).map((_, i) => (
@@ -2067,7 +2067,7 @@ export function DomPlatformerGame() {
 
           <span
             title="Bugs & drones squashed"
-            className="inline-flex items-center gap-1 rounded-lg bg-lime-500/10 border border-lime-400/30 px-2 py-1 font-mono text-[11px] font-bold text-lime-300"
+            className="hidden sm:inline-flex items-center gap-1 rounded-lg bg-lime-500/10 border border-lime-400/30 px-2 py-1 font-mono text-[11px] font-bold text-lime-300"
           >
             <Bug className="h-3 w-3" />
             {stomps}
@@ -2081,48 +2081,10 @@ export function DomPlatformerGame() {
             <span className="text-slate-400 ml-0.5">Slam</span>
           </div>
 
-          {/* Touch pad */}
-          <div className="flex xl:hidden items-center gap-1">
-            <button
-              onPointerDown={() => {
-                simRef.current.touch.left = true;
-                simRef.current.activeCameraFollow = true;
-              }}
-              onPointerUp={() => (simRef.current.touch.left = false)}
-              onPointerLeave={() => (simRef.current.touch.left = false)}
-              className="h-7 w-7 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-bold active:bg-cyan-500/40 select-none"
-            >
-              ◀
-            </button>
-            <button
-              onPointerDown={() => {
-                simRef.current.touch.right = true;
-                simRef.current.activeCameraFollow = true;
-              }}
-              onPointerUp={() => (simRef.current.touch.right = false)}
-              onPointerLeave={() => (simRef.current.touch.right = false)}
-              className="h-7 w-7 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-bold active:bg-cyan-500/40 select-none"
-            >
-              ▶
-            </button>
-            <button
-              onPointerDown={triggerDown}
-              className="h-7 w-7 rounded-lg bg-white/10 border border-white/15 text-white text-xs font-bold active:bg-amber-500/40 select-none"
-            >
-              ▼
-            </button>
-            <button
-              onPointerDown={triggerJump}
-              className="h-7 px-2 rounded-lg bg-cyan-500/25 border border-cyan-400/50 text-cyan-200 font-mono text-[10px] font-extrabold active:bg-cyan-500/50 select-none"
-            >
-              JUMP
-            </button>
-          </div>
-
           {canClickUnderFeet && (
             <button
               onClick={triggerActivateCard}
-              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 px-2 py-1 font-mono text-[10px] font-bold text-emerald-200 hover:bg-emerald-500/30 transition-colors cursor-pointer"
+              className="hidden xl:inline-flex items-center gap-1 rounded-lg bg-emerald-500/20 border border-emerald-400/50 px-2 py-1 font-mono text-[10px] font-bold text-emerald-200 hover:bg-emerald-500/30 transition-colors cursor-pointer"
             >
               <span className="px-1 rounded bg-emerald-400 text-slate-950 text-[9px] font-extrabold">
                 E
@@ -2153,8 +2115,102 @@ export function DomPlatformerGame() {
             className="inline-flex items-center gap-1 rounded-xl bg-amber-400 px-2.5 py-1 text-[11px] font-extrabold text-slate-950 shadow-md hover:bg-amber-300 transition-colors cursor-pointer"
           >
             <FastForward className="h-3.5 w-3.5" />
-            Static CV
+            <span className="hidden sm:inline">Static CV</span>
+            <span className="sm:hidden">CV</span>
           </button>
+        </div>
+      </div>
+
+      {/* Dedicated Mobile / Tablet Thumb Controls (Ergonomic D-Pad + Action Pad) */}
+      <div
+        data-platformer-ignore
+        className="xl:hidden fixed inset-x-0 bottom-5 z-40 px-4 flex items-end justify-between pointer-events-none select-none"
+      >
+        {/* Bottom-Left Thumb D-Pad */}
+        <div className="flex items-center gap-2.5 pointer-events-auto">
+          <button
+            type="button"
+            aria-label="Move Left"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              simRef.current.touch.left = true;
+              simRef.current.activeCameraFollow = true;
+            }}
+            onPointerUp={() => (simRef.current.touch.left = false)}
+            onPointerCancel={() => (simRef.current.touch.left = false)}
+            onPointerLeave={() => (simRef.current.touch.left = false)}
+            onContextMenu={(e) => e.preventDefault()}
+            className="h-13 w-13 rounded-2xl border border-cyan-400/40 bg-[#080d22]/85 text-cyan-100 text-lg font-bold shadow-xl backdrop-blur-md active:scale-95 active:bg-cyan-500/40 touch-none select-none"
+          >
+            ◀
+          </button>
+          <button
+            type="button"
+            aria-label="Move Right"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              simRef.current.touch.right = true;
+              simRef.current.activeCameraFollow = true;
+            }}
+            onPointerUp={() => (simRef.current.touch.right = false)}
+            onPointerCancel={() => (simRef.current.touch.right = false)}
+            onPointerLeave={() => (simRef.current.touch.right = false)}
+            onContextMenu={(e) => e.preventDefault()}
+            className="h-13 w-13 rounded-2xl border border-cyan-400/40 bg-[#080d22]/85 text-cyan-100 text-lg font-bold shadow-xl backdrop-blur-md active:scale-95 active:bg-cyan-500/40 touch-none select-none"
+          >
+            ▶
+          </button>
+        </div>
+
+        {/* Bottom-Right Thumb Action Cluster */}
+        <div className="flex flex-col items-end gap-2 pointer-events-auto">
+          {canClickUnderFeet && (
+            <button
+              type="button"
+              onClick={triggerActivateCard}
+              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-400 px-3 py-1.5 font-mono text-xs font-extrabold text-slate-950 shadow-lg active:scale-95 touch-none select-none"
+            >
+              ⚡ ACTIVATE
+            </button>
+          )}
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Dash"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                triggerDash();
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+              className="h-11 px-3 rounded-2xl border border-violet-400/45 bg-[#120e2e]/85 text-violet-200 font-mono text-[11px] font-extrabold shadow-xl backdrop-blur-md active:scale-95 active:bg-violet-500/40 touch-none select-none"
+            >
+              DASH
+            </button>
+            <button
+              type="button"
+              aria-label="Slam or Drop"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                triggerDown();
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+              className="h-11 w-11 rounded-2xl border border-amber-400/45 bg-[#1c1509]/85 text-amber-200 text-base font-bold shadow-xl backdrop-blur-md active:scale-95 active:bg-amber-500/40 touch-none select-none"
+            >
+              ▼
+            </button>
+            <button
+              type="button"
+              aria-label="Jump"
+              onPointerDown={(e) => {
+                e.preventDefault();
+                triggerJump();
+              }}
+              onContextMenu={(e) => e.preventDefault()}
+              className="h-13 px-4 rounded-2xl border border-cyan-300/60 bg-cyan-500/30 text-cyan-50 font-mono text-xs font-extrabold shadow-xl backdrop-blur-md active:scale-95 active:bg-cyan-400/60 touch-none select-none"
+            >
+              JUMP
+            </button>
+          </div>
         </div>
       </div>
     </>

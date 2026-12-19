@@ -70,11 +70,11 @@ export function Navbar() {
           {/* Brand */}
           <Link href="/" className="flex items-center gap-2.5 min-w-0">
             <Image
-              src="/logo.png"
+              src="/headshot.png"
               alt="Hizkia Jevon Chandra"
-              width={34}
-              height={34}
-              className="object-contain flex-shrink-0"
+              width={36}
+              height={36}
+              className="h-9 w-9 rounded-full object-cover border border-cyan-400/50 shadow-sm shadow-cyan-500/20 flex-shrink-0"
             />
             <div className="flex flex-col min-w-0">
               <span className="text-sm sm:text-base font-bold tracking-tight text-foreground truncate">
