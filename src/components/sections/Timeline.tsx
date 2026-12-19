@@ -1,114 +1,261 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
-import { Briefcase, GraduationCap } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Briefcase,
+  GraduationCap,
+  Code2,
+  ChevronDown,
+  Sparkles,
+  MapPin,
+  ArrowRightLeft,
+} from "lucide-react";
+import { JOURNEY_NODES, JourneyNode } from "@/data/portfolioData";
+import { fetchSyncedJourney } from "@/lib/portfolioSync";
+import { useGame } from "@/components/game/GameContext";
+
+type Filter = "all" | "career" | "education";
 
 export function Timeline() {
-    const [journey, setJourney] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-    const supabase = createClient();
+  const { mode, awardXp } = useGame();
+  const [nodes, setNodes] = useState<JourneyNode[]>(JOURNEY_NODES);
+  const [filter, setFilter] = useState<Filter>("all");
+  const [lensMode, setLensMode] = useState<Record<string, "before" | "after">>({});
+  const [expandedIds, setExpandedIds] = useState<string[]>([
+    "ers-specialist",
+    "freelance-consultant",
+  ]);
 
-    useEffect(() => {
-        async function fetchJourney() {
-            try {
-                const { data, error } = await supabase
-                    .from("journey")
-                    .select("*")
-                    .order("order", { ascending: true });
+  useEffect(() => {
+    fetchSyncedJourney().then(setNodes);
+  }, []);
 
-                if (error) throw error;
-                setJourney(data || []);
-            } catch (err: any) {
-                console.error("Error fetching journey details:", err.message || err);
-            } finally {
-                setLoading(false);
-            }
-        }
-
-        fetchJourney();
-    }, [supabase]);
-
-    if (loading && journey.length === 0) {
-        return (
-            <section id="journey" className="py-24 bg-background/50">
-                <div className="container px-4 mx-auto">
-                    <div className="max-w-3xl mx-auto space-y-12">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="h-32 bg-muted/50 animate-pulse rounded-2xl" />
-                        ))}
-                    </div>
-                </div>
-            </section>
-        );
-    }
-
-    if (journey.length === 0) return null;
-
-    return (
-        <section id="journey" className="py-24 relative overflow-hidden bg-background/50">
-            {/* Background Decorations */}
-            <div className="absolute top-0 left-0 w-full h-full -z-10 opacity-10 pointer-events-none">
-                <div className="absolute top-20 left-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
-                <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-primary/20 blur-[120px] rounded-full" />
-            </div>
-
-            <div className="container px-4 md:px-6 mx-auto">
-                <motion.div
-                    className="text-center mb-20"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">My Journey</h2>
-                    <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-                        A chronological voyage through my professional highlights and academic milestones.
-                    </p>
-                </motion.div>
-
-                <div className="relative max-w-5xl mx-auto">
-                    {/* Central Line */}
-                    <div className="absolute left-4 md:left-1/2 top-0 bottom-0 w-[2px] bg-gradient-to-b from-primary/50 via-primary/20 to-transparent md:-translate-x-1/2" />
-
-                    <div className="space-y-12">
-                        {journey.map((item, i) => (
-                            <motion.div
-                                key={item.id}
-                                className={`relative flex flex-col md:flex-row items-center ${i % 2 === 0 ? "md:flex-row-reverse" : ""
-                                    }`}
-                                initial={{ opacity: 0, x: i % 2 === 0 ? 50 : -50 }}
-                                whileInView={{ opacity: 1, x: 0 }}
-                                viewport={{ once: true, margin: "-100px" }}
-                                transition={{ duration: 0.7, delay: i * 0.1 }}
-                            >
-                                {/* Dot */}
-                                <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full bg-primary border-4 border-background -translate-x-1/2 z-10 shadow-[0_0_15px_rgba(var(--primary),0.5)]" />
-
-                                {/* Content Card */}
-                                <div className={`w-full md:w-1/2 pl-12 md:pl-0 ${i % 2 === 0 ? "md:pr-12" : "md:pl-12"
-                                    }`}>
-                                    <div className={`p-6 rounded-2xl border border-border/50 bg-card/50 hover:bg-card hover:border-primary/30 transition-all hover:shadow-2xl hover:-translate-y-1 group ${i % 2 === 0 ? "md:text-right" : "text-left"
-                                        }`}>
-                                        <div className={`flex items-center gap-2 mb-4 ${i % 2 === 0 ? "md:justify-end" : "justify-start"
-                                            }`}>
-                                            <span className="px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-primary font-mono text-xs font-semibold">
-                                                {item.year}
-                                            </span>
-                                        </div>
-                                        <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">{item.title}</h3>
-                                        <p className="text-muted-foreground text-sm leading-relaxed">{item.subtitle}</p>
-                                    </div>
-                                </div>
-
-                                {/* Spacer for desktop staggered layout */}
-                                <div className="hidden md:block w-1/2" />
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-        </section>
+  const toggleExpand = (node: JourneyNode) => {
+    setExpandedIds((prev) =>
+      prev.includes(node.id)
+        ? prev.filter((id) => id !== node.id)
+        : [...prev, node.id]
     );
+    awardXp(`chapter:${node.id}`, 20, `Explored: ${node.title}`);
+  };
+
+  const toggleLens = (e: React.MouseEvent, node: JourneyNode) => {
+    e.stopPropagation();
+    setLensMode((prev) => {
+      const curr = prev[node.id] || "after";
+      const next = curr === "after" ? "before" : "after";
+      return { ...prev, [node.id]: next };
+    });
+    awardXp(`lens:${node.id}`, 10, `Compared Chaos vs. Order: ${node.organization}`);
+  };
+
+  const filtered = nodes.filter((n) => {
+    if (filter === "all") return true;
+    if (filter === "career") {
+      return n.eraType === "career" || n.eraType === "consulting";
+    }
+    return n.eraType === "education" || n.eraType === "leadership";
+  });
+
+  const getEraIcon = (era: JourneyNode["eraType"]) => {
+    switch (era) {
+      case "career":
+        return <Briefcase className="h-4 w-4 text-cyan-400" />;
+      case "consulting":
+        return <Code2 className="h-4 w-4 text-violet-400" />;
+      default:
+        return <GraduationCap className="h-4 w-4 text-amber-400" />;
+    }
+  };
+
+  return (
+    <section id="journey" className="py-24 relative overflow-hidden bg-transparent">
+      <div className="container px-4 md:px-6 mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
+              Act II • Career Progression &amp; Academic Foundation
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-2">
+              From Intern to Leading Enterprise Transformation
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Within 7 months of entering renewable energy as a Software Developer Intern, I was entrusted to lead Digital Project Management—while expanding into independent systems consulting.
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 bg-card border border-border p-1 rounded-xl w-fit">
+            {(
+              [
+                { key: "all", label: "Full Story" },
+                { key: "career", label: "Career & Consulting" },
+                { key: "education", label: "Academic Roots" },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.key}
+                onClick={() => setFilter(tab.key)}
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  filter === tab.key
+                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative max-w-4xl mx-auto">
+          <div className="absolute left-5 top-2 bottom-2 w-[2px] bg-gradient-to-b from-cyan-400/70 via-violet-500/40 to-transparent" />
+
+          <div className="space-y-6">
+            {filtered.map((item, idx) => {
+              const isExpanded = expandedIds.includes(item.id);
+              const activeLens = lensMode[item.id] || "after";
+              const hasLens = Boolean(item.chaosBefore && item.orderAfter);
+
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.4, delay: idx * 0.06 }}
+                  className="relative pl-14"
+                >
+                  <div
+                    className={`absolute left-1 top-5 h-9 w-9 rounded-xl border flex items-center justify-center z-10 ${
+                      item.status === "ACTIVE"
+                        ? "bg-cyan-950 border-cyan-400 shadow-lg shadow-cyan-500/25"
+                        : "bg-[#111733] border-border"
+                    }`}
+                  >
+                    {getEraIcon(item.eraType)}
+                  </div>
+
+                  <div
+                    onClick={() => toggleExpand(item)}
+                    className={`rounded-2xl border p-6 transition-all cursor-pointer ${
+                      isExpanded
+                        ? "border-cyan-400/40 bg-gradient-to-br from-[#131b3d] to-[#0d122a] shadow-xl"
+                        : "border-border/60 bg-card/60 hover:border-cyan-400/30 hover:bg-card"
+                    }`}
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 font-mono text-xs text-slate-200">
+                          {item.year}
+                        </span>
+                        {item.status === "ACTIVE" && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 font-mono text-[10px] font-bold text-emerald-300">
+                            CURRENT ERA
+                          </span>
+                        )}
+                      </div>
+                      <ChevronDown
+                        className={`h-4 w-4 text-muted-foreground transition-transform ${
+                          isExpanded ? "rotate-180 text-cyan-300" : ""
+                        }`}
+                      />
+                    </div>
+
+                    <h3 className="text-xl font-bold text-white">
+                      {item.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-cyan-200/80 mt-1">
+                      <span className="font-semibold">{item.organization}</span>
+                      {item.location && (
+                        <span className="text-xs text-slate-400 flex items-center gap-1">
+                          <MapPin className="h-3 w-3" />
+                          {item.location}
+                        </span>
+                      )}
+                    </div>
+
+                    <p className="text-sm text-slate-300/85 mt-3 leading-relaxed">
+                      {item.summary}
+                    </p>
+
+                    {/* Interactive Story Toggle: The Chaos Before vs. The System After */}
+                    {hasLens && (
+                      <div
+                        onClick={(e) => toggleLens(e, item)}
+                        className={`mt-4 rounded-xl border p-3.5 transition-all ${
+                          activeLens === "before"
+                            ? "border-rose-400/35 bg-rose-950/25"
+                            : "border-emerald-400/35 bg-emerald-950/25"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <span
+                            className={`font-mono text-[10px] font-extrabold uppercase tracking-wider ${
+                              activeLens === "before"
+                                ? "text-rose-300"
+                                : "text-emerald-300"
+                            }`}
+                          >
+                            {activeLens === "before"
+                              ? "⚠ THE CHALLENGE WALKED INTO"
+                              : "✓ THE TRANSFORMATION DELIVERED"}
+                          </span>
+                          <span className="inline-flex items-center gap-1 font-mono text-[10px] text-cyan-300 hover:underline">
+                            <ArrowRightLeft className="h-3 w-3" />
+                            Flip Before / After
+                          </span>
+                        </div>
+                        <p className="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                          {activeLens === "before"
+                            ? item.chaosBefore
+                            : item.orderAfter}
+                        </p>
+                      </div>
+                    )}
+
+                    {item.loot.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {item.loot.map((pill) => (
+                          <span
+                            key={pill}
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/10 border border-amber-400/25 font-mono text-[11px] font-semibold text-amber-200"
+                          >
+                            {pill}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+
+                    <AnimatePresence>
+                      {isExpanded && item.highlights.length > 0 && (
+                        <motion.div
+                          initial={{ opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: "auto" }}
+                          exit={{ opacity: 0, height: 0 }}
+                          className="overflow-hidden"
+                        >
+                          <ul className="mt-5 pt-4 border-t border-white/10 space-y-2.5">
+                            {item.highlights.map((bullet, bIdx) => (
+                              <li
+                                key={bIdx}
+                                className="text-sm text-slate-200/90 flex items-start gap-2.5 leading-relaxed"
+                              >
+                                <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 mt-2 flex-shrink-0" />
+                                <span>{bullet}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }

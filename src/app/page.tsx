@@ -1,17 +1,20 @@
-// Deployment timestamp: 2026-01-13
 import { Hero } from "@/components/sections/Hero";
 import { About } from "@/components/sections/About";
+import { WorkflowSimulator } from "@/components/game/WorkflowSimulator";
+import { Timeline } from "@/components/sections/Timeline";
 import { Skills } from "@/components/sections/Skills";
 import { Projects } from "@/components/sections/Projects";
 import { Achievements } from "@/components/sections/Achievements";
-import { Timeline } from "@/components/sections/Timeline";
 import { Contact } from "@/components/sections/Contact";
+import { StoryChapterRail } from "@/components/game/StoryChapterRail";
 
 export default function Home() {
   return (
     <>
+      <StoryChapterRail />
       <Hero />
       <About />
+      <WorkflowSimulator />
       <Timeline />
       <Skills />
       <Projects />

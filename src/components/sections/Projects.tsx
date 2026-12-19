@@ -2,155 +2,220 @@
 
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
-import { ExternalLink, Github, Code2 } from "lucide-react";
 import Link from "next/link";
+import {
+  ExternalLink,
+  Github,
+  Sparkles,
+  ArrowUpRight,
+  Lock,
+} from "lucide-react";
+import { QUEST_PROJECTS, QuestProject } from "@/data/portfolioData";
+import { fetchSyncedProjects } from "@/lib/portfolioSync";
+import { QuestVisual } from "@/components/game/QuestVisual";
+import { QuestDossierModal } from "@/components/game/QuestDossierModal";
+import { useGame } from "@/components/game/GameContext";
 
-export function Projects() {
-    const [projects, setProjects] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-    const supabase = createClient();
+type FilterTab =
+  | "All"
+  | "Live & Open-Source"
+  | "NDA Protected"
+  | "Web & Full-Stack"
+  | "R&D & Data Science";
 
-    useEffect(() => {
-        async function fetchProjects() {
-            try {
-                const { data, error } = await supabase
-                    .from("projects")
-                    .select("*")
-                    .order("display_order", { ascending: true })
-                    .limit(6);
+export function Projects({ showAll = false }: { showAll?: boolean }) {
+  const { mode, awardXp } = useGame();
+  const [projects, setProjects] = useState<QuestProject[]>(QUEST_PROJECTS);
+  const [filter, setFilter] = useState<FilterTab>("All");
+  const [selectedQuest, setSelectedQuest] = useState<QuestProject | null>(null);
 
-                if (error) throw error;
-                setProjects(data || []);
-            } catch (err) {
-                console.error("Error fetching projects:", err);
-            } finally {
-                setLoading(false);
-            }
-        }
+  useEffect(() => {
+    fetchSyncedProjects().then(setProjects);
+  }, []);
 
-        fetchProjects();
-    }, [supabase]);
+  const filtered = projects.filter((p) => {
+    if (filter === "All") return true;
+    if (filter === "Live & Open-Source") return !p.isStrictNda;
+    if (filter === "NDA Protected") return Boolean(p.isStrictNda);
+    return p.category === filter;
+  });
 
-    if (loading) {
-        return (
-            <section id="projects" className="py-24 bg-muted/30">
-                <div className="container px-4 md:px-6 mx-auto">
-                    <div className="text-center mb-16">
-                        <div className="h-10 w-64 bg-muted rounded mx-auto mb-4 animate-pulse"></div>
-                        <div className="h-6 w-96 bg-muted rounded mx-auto animate-pulse"></div>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {[1, 2, 3].map((_, i) => (
-                            <div key={i} className="h-80 rounded-xl bg-card border border-border/50 animate-pulse flex flex-col p-6">
-                                <div className="w-full h-40 bg-muted rounded-lg mb-4"></div>
-                                <div className="w-3/4 h-6 bg-muted rounded mb-2"></div>
-                                <div className="w-1/2 h-4 bg-muted rounded"></div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </section>
-        );
-    }
+  const handleOpenQuest = (project: QuestProject) => {
+    setSelectedQuest(project);
+    awardXp(`quest:${project.id}`, 25, `Quest Inspected: ${project.title}`);
+  };
 
-    return (
-        <section id="projects" className="py-24 bg-muted/30">
-            <div className="container px-4 md:px-6 mx-auto">
-                <motion.div
-                    className="text-center mb-16"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Featured Projects</h2>
-                    <p className="text-muted-foreground max-w-2xl mx-auto">
-                        A selection of work demonstrating data analysis, automation, and web development capabilities.
-                    </p>
-                </motion.div>
+  const tabs: FilterTab[] = [
+    "All",
+    "Live & Open-Source",
+    "NDA Protected",
+    "Web & Full-Stack",
+    "R&D & Data Science",
+  ];
 
-                {projects.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {projects.map((project, i) => (
-                            <motion.div
-                                key={project.id}
-                                className="group relative flex flex-col h-full rounded-xl bg-card border border-border/50 hover:border-primary/50 transition-all duration-300 overflow-hidden"
-                                initial={{ opacity: 0, y: 20 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.4, delay: i * 0.1 }}
-                            >
-                                <div className="aspect-video bg-muted relative overflow-hidden">
-                                    {project.image_url ? (
-                                        <img
-                                            src={project.image_url}
-                                            alt={project.title}
-                                            className="object-cover w-full h-full transition-transform duration-500 group-hover:scale-110"
-                                        />
-                                    ) : (
-                                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-primary/5 to-secondary/5">
-                                            <Code2 className="h-12 w-12 text-primary/20" />
-                                        </div>
-                                    )}
-                                    <div className="absolute top-4 left-4">
-                                        <span className="px-3 py-1 text-xs font-semibold rounded-full bg-background/80 backdrop-blur-md border border-border">
-                                            {project.category}
-                                        </span>
-                                    </div>
-                                </div>
+  return (
+    <section id="projects" className="py-24 bg-transparent relative">
+      <div className="container px-4 md:px-6 mx-auto">
+        {/* Header & Filter */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <span className="font-mono text-xs uppercase tracking-widest text-cyan-400">
+              Act IV • Featured Deployments &amp; Confidential Enterprise Systems
+            </span>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-2">
+              Public Platforms, R&amp;D Simulations &amp; NDA Deliveries
+            </h2>
+            <p className="text-muted-foreground text-sm sm:text-base">
+              Publicly live websites &amp; open-source research feature live previews and code; internal enterprise &amp; private client platforms strictly redact UI and proprietary details under NDA.
+            </p>
+          </div>
 
-                                <div className="p-6 flex flex-col flex-grow">
-                                    <h3 className="text-xl font-bold mb-2 group-hover:text-primary transition-colors">
-                                        {project.title}
-                                    </h3>
-                                    <p className="text-muted-foreground text-sm mb-4 line-clamp-2">
-                                        {project.description}
-                                    </p>
+          <div className="flex flex-wrap gap-1.5 bg-card border border-border p-1.5 rounded-xl w-fit">
+            {tabs.map((tab) => (
+              <button
+                key={tab}
+                onClick={() => setFilter(tab)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                  filter === tab
+                    ? "bg-cyan-500/20 text-cyan-300 border border-cyan-400/30"
+                    : "text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
 
-                                    <div className="flex flex-wrap gap-2 mb-6">
-                                        {project.tech_stack?.map((tech: string) => (
-                                            <span key={tech} className="px-2 py-1 text-[10px] font-medium rounded-md bg-secondary/10 text-secondary border border-secondary/20">
-                                                {tech}
-                                            </span>
-                                        ))}
-                                    </div>
-
-                                    <div className="mt-auto flex items-center gap-4">
-                                        {project.github_link && (
-                                            <Link
-                                                href={project.github_link}
-                                                target="_blank"
-                                                className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                                            >
-                                                <Github className="mr-2 h-4 w-4" />
-                                                Code
-                                            </Link>
-                                        )}
-                                        {project.demo_link && (
-                                            <Link
-                                                href={project.demo_link}
-                                                target="_blank"
-                                                className="inline-flex items-center text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
-                                            >
-                                                <ExternalLink className="mr-2 h-4 w-4" />
-                                                Live Demo
-                                            </Link>
-                                        )}
-                                    </div>
-                                </div>
-                            </motion.div>
-                        ))}
-                    </div>
-                ) : (
-                    <div className="text-center py-12 px-6 rounded-2xl border-2 border-dashed border-border/50 bg-muted/10">
-                        <p className="text-muted-foreground">No projects found. Add them in the admin dashboard!</p>
-                        <Link href="/login" className="mt-4 inline-block text-primary hover:underline text-sm font-medium">
-                            Go to Dashboard
-                        </Link>
-                    </div>
+        {/* Quest Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+          {filtered.map((project, idx) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 18 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: idx * 0.05 }}
+              onClick={() => handleOpenQuest(project)}
+              className={`group relative flex flex-col rounded-2xl border bg-[#101634]/85 hover:-translate-y-1 transition-all duration-300 overflow-hidden shadow-lg cursor-pointer ${
+                project.isStrictNda
+                  ? "border-amber-500/20 hover:border-amber-400/50"
+                  : "border-white/10 hover:border-cyan-400/50"
+              }`}
+            >
+              {/* Visual Header */}
+              <div className="aspect-video w-full relative overflow-hidden border-b border-white/10">
+                <QuestVisual project={project} />
+                {!project.isStrictNda && (
+                  <div className="absolute top-3 left-3 flex items-center gap-1.5 z-10">
+                    <span className="px-2.5 py-0.5 rounded-md font-mono text-[10px] font-semibold bg-[#090d20]/85 backdrop-blur-md border border-white/15 text-slate-200">
+                      {project.category}
+                    </span>
+                  </div>
                 )}
-            </div>
-        </section>
-    );
+              </div>
+
+              {/* Card Content */}
+              <div className="p-6 flex flex-col flex-grow">
+                <div className="flex items-center justify-between gap-2 text-xs text-cyan-300/90 font-medium mb-1">
+                  <span className="truncate">{project.clientOrOrg}</span>
+                  <span className="font-mono text-[11px] text-slate-400 flex-shrink-0">
+                    {project.period}
+                  </span>
+                </div>
+
+                <h3 className="text-lg font-bold text-white group-hover:text-cyan-300 transition-colors mb-1">
+                  {project.title}
+                </h3>
+
+                <p className="text-sm text-slate-300/85 line-clamp-3 mb-4 leading-relaxed">
+                  {project.summary}
+                </p>
+
+                {/* Impact Loot Badges */}
+                <div className="flex flex-wrap gap-1.5 mb-4">
+                  {project.impactLoot.slice(0, 2).map((loot) => (
+                    <span
+                      key={loot}
+                      className={`inline-flex items-center gap-1 px-2 py-0.5 rounded border font-mono text-[10px] font-semibold ${
+                        project.isStrictNda
+                          ? "bg-amber-500/10 border-amber-400/25 text-amber-200"
+                          : "bg-emerald-500/10 border-emerald-400/25 text-emerald-300"
+                      }`}
+                    >
+                      {project.isStrictNda ? (
+                        <Lock className="h-2.5 w-2.5" />
+                      ) : (
+                        <Sparkles className="h-2.5 w-2.5" />
+                      )}
+                      {loot}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-1.5 mb-5">
+                  {project.tech_stack.slice(0, 5).map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 text-[10px] font-medium rounded bg-white/5 text-slate-300 border border-white/10"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Card Footer Actions */}
+                <div className="mt-auto pt-3 border-t border-white/10 flex items-center justify-between">
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-cyan-300 group-hover:translate-x-0.5 transition-transform">
+                    {project.isStrictNda
+                      ? "View Public NDA Summary"
+                      : "Read Case Study"}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+
+                  <div
+                    className="flex items-center gap-3"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    {project.github_link && (
+                      <Link
+                        href={project.github_link}
+                        target="_blank"
+                        title="GitHub Repository"
+                        className="text-slate-400 hover:text-white transition-colors"
+                      >
+                        <Github className="h-4 w-4" />
+                      </Link>
+                    )}
+                    {project.demo_link ? (
+                      <Link
+                        href={project.demo_link}
+                        target="_blank"
+                        title="Live Website"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-emerald-300 hover:text-emerald-200 transition-colors"
+                      >
+                        <ExternalLink className="h-3.5 w-3.5" />
+                        Live
+                      </Link>
+                    ) : project.isStrictNda ? (
+                      <span className="inline-flex items-center gap-1 font-mono text-[10px] text-amber-300/90">
+                        <Lock className="h-3 w-3" />
+                        NDA
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      <QuestDossierModal
+        quest={selectedQuest}
+        onClose={() => setSelectedQuest(null)}
+      />
+    </section>
+  );
 }

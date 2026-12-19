@@ -11,6 +11,7 @@ export default function AdminLayout({
     children: React.ReactNode;
 }) {
     const [isLoading, setIsLoading] = useState(true);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
     const router = useRouter();
     const supabase = createClient();
 
@@ -22,11 +23,13 @@ export default function AdminLayout({
                 } = await supabase.auth.getUser();
 
                 if (!user) {
-                    router.push("/login");
+                    router.replace("/login");
+                    return;
                 }
+                setIsAuthenticated(true);
             } catch (error) {
                 console.error("Auth check failed", error);
-                router.push("/login");
+                router.replace("/login");
             } finally {
                 setIsLoading(false);
             }
@@ -35,7 +38,7 @@ export default function AdminLayout({
         checkUser();
     }, [router, supabase.auth]);
 
-    if (isLoading) {
+    if (isLoading || !isAuthenticated) {
         return (
             <div className="flex h-screen items-center justify-center">
                 <Loader2 className="h-8 w-8 animate-spin text-primary" />

@@ -65,3 +65,31 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+
+@keyframes plat-bob {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes plat-pulse {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+
+@keyframes plat-rotor {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(0.35); }
+}
+
+.animate-plat-bob {
+  animation: plat-bob 1.8s ease-in-out infinite;
+}
+
+.animate-plat-pulse {
+  animation: plat-pulse 1.2s ease-in-out infinite;
+}
+
+.animate-plat-rotor {
+  transform-origin: center;
+  animation: plat-rotor 0.08s linear infinite;
+}

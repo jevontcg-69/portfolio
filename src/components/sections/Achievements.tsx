@@ -1,96 +1,164 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { createClient } from "@/lib/supabase/client";
-import { Award, GraduationCap, Briefcase, Calendar } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  Award,
+  GraduationCap,
+  Briefcase,
+  Shield,
+  Eye,
+  X,
+  Calendar,
+} from "lucide-react";
+import { TROPHY_ITEMS, TrophyItem } from "@/data/portfolioData";
+import { fetchSyncedTrophies } from "@/lib/portfolioSync";
+import { useGame } from "@/components/game/GameContext";
 
 export function Achievements() {
-    const [achievements, setAchievements] = useState<any[]>([]);
-    const [loading, setLoading] = useState(true);
-    const supabase = createClient();
+  const { mode, awardXp } = useGame();
+  const [trophies, setTrophies] = useState<TrophyItem[]>(TROPHY_ITEMS);
+  const [previewCert, setPreviewCert] = useState<TrophyItem | null>(null);
 
-    useEffect(() => {
-        async function fetchAchievements() {
-            try {
-                const { data, error } = await supabase
-                    .from("achievements")
-                    .select("*")
-                    .order("date", { ascending: false });
+  useEffect(() => {
+    fetchSyncedTrophies().then(setTrophies);
+  }, []);
 
-                if (error) throw error;
-                setAchievements(data || []);
-            } catch (err) {
-                console.error("Error fetching achievements:", err);
-            } finally {
-                setLoading(false);
-            }
-        }
+  const getIcon = (type: TrophyItem["type"]) => {
+    switch (type) {
+      case "award":
+        return <Award className="h-5 w-5 text-amber-400" />;
+      case "certification":
+        return <GraduationCap className="h-5 w-5 text-cyan-400" />;
+      case "leadership":
+        return <Shield className="h-5 w-5 text-violet-400" />;
+      default:
+        return <Briefcase className="h-5 w-5 text-emerald-400" />;
+    }
+  };
 
-        fetchAchievements();
-    }, [supabase]);
+  const getRarityStyle = (rarity: TrophyItem["rarity"]) => {
+    switch (rarity) {
+      case "Legendary":
+        return "border-amber-400/40 bg-amber-500/10 text-amber-300";
+      case "Epic":
+        return "border-violet-400/40 bg-violet-500/10 text-violet-300";
+      default:
+        return "border-cyan-400/40 bg-cyan-500/10 text-cyan-300";
+    }
+  };
 
-    const getIcon = (type: string) => {
-        switch (type) {
-            case "award": return <Award className="h-5 w-5 text-yellow-500" />;
-            case "certification": return <GraduationCap className="h-5 w-5 text-blue-500" />;
-            case "milestone": return <Briefcase className="h-5 w-5 text-green-500" />;
-            default: return <Award className="h-5 w-5" />;
-        }
-    };
+  const handleOpenCert = (item: TrophyItem) => {
+    setPreviewCert(item);
+    awardXp(`trophy:${item.id}`, 20, `Inspected Commendation: ${item.title}`);
+  };
 
-    if (loading) return null; // Or skeleton
+  return (
+    <section
+      id="achievements"
+      className="py-24 bg-[#0c112b]/70 border-t border-border/50"
+    >
+      <div className="container px-4 md:px-6 mx-auto">
+        <div className="max-w-3xl mb-14">
+          <span className="font-mono text-xs uppercase tracking-widest text-amber-400">
+            Act V • Honors, Scholarships &amp; Leadership
+          </span>
+          <h2 className="text-3xl md:text-4xl font-bold tracking-tight mt-2 mb-3">
+            Milestones, Academic Awards &amp; Leadership
+          </h2>
+          <p className="text-muted-foreground">
+            Enterprise cost-optimization impact, university academic scholarships, and multi-year organizational leadership.
+          </p>
+        </div>
 
-    if (achievements.length === 0) return null;
-
-    return (
-        <section id="achievements" className="py-24 bg-background">
-            <div className="container px-4 md:px-6 mx-auto">
-                <motion.div
-                    className="text-center mb-16"
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5 }}
-                >
-                    <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Milestones & Achievements</h2>
-                    <p className="text-muted-foreground max-w-2xl mx-auto">
-                        Significant professional and academic achievements throughout my journey.
-                    </p>
-                </motion.div>
-
-                <div className="max-w-4xl mx-auto space-y-6">
-                    {achievements.map((achievement, i) => (
-                        <motion.div
-                            key={achievement.id}
-                            className="flex gap-6 p-6 rounded-xl border border-border/50 bg-card/50 hover:bg-card transition-colors"
-                            initial={{ opacity: 0, x: -20 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.4, delay: i * 0.1 }}
-                        >
-                            <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-muted flex items-center justify-center">
-                                {getIcon(achievement.type)}
-                            </div>
-                            <div className="flex-grow">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between mb-2 gap-2">
-                                    <h3 className="text-lg font-bold">{achievement.title}</h3>
-                                    <span className="inline-flex items-center text-xs text-muted-foreground">
-                                        <Calendar className="mr-1 h-3 w-3" />
-                                        {new Date(achievement.date).toLocaleDateString('en-US', {
-                                            month: 'long',
-                                            year: 'numeric'
-                                        })}
-                                    </span>
-                                </div>
-                                <p className="text-muted-foreground text-sm leading-relaxed">
-                                    {achievement.description}
-                                </p>
-                            </div>
-                        </motion.div>
-                    ))}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {trophies.map((trophy, idx) => (
+            <motion.div
+              key={trophy.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: idx * 0.06 }}
+              className="rounded-2xl border border-white/10 bg-[#101634]/90 p-6 flex flex-col justify-between hover:border-amber-400/40 transition-all"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <div className="h-11 w-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center">
+                    {getIcon(trophy.type)}
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="inline-flex items-center text-xs text-slate-400 font-mono">
+                      <Calendar className="mr-1 h-3 w-3" />
+                      {trophy.displayDate}
+                    </span>
+                  </div>
                 </div>
-            </div>
-        </section>
-    );
+
+                <h3 className="text-lg font-bold text-white mb-1">
+                  {trophy.title}
+                </h3>
+                <p className="text-xs font-medium text-cyan-300/80 mb-3">
+                  {trophy.issuer}
+                </p>
+                <p className="text-sm text-slate-300/85 leading-relaxed">
+                  {trophy.description}
+                </p>
+              </div>
+
+              {trophy.image_url && (
+                <button
+                  onClick={() => handleOpenCert(trophy)}
+                  className="mt-5 inline-flex items-center justify-center gap-2 w-full rounded-xl border border-amber-400/30 bg-amber-500/10 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-500/20 transition-colors cursor-pointer"
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  View Official Commendation Letter
+                </button>
+              )}
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Commendation Lightbox */}
+      <AnimatePresence>
+        {previewCert && previewCert.image_url && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4"
+          >
+            <motion.div
+              initial={{ scale: 0.95, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.95, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative max-w-2xl w-full max-h-[90vh] overflow-y-auto rounded-2xl border border-amber-400/40 bg-[#0d132e] p-4 shadow-2xl"
+            >
+              <div className="flex items-center justify-between pb-3 mb-3 border-b border-white/10">
+                <div>
+                  <h4 className="text-sm font-bold text-white">
+                    {previewCert.title}
+                  </h4>
+                  <p className="text-xs text-slate-400">{previewCert.issuer}</p>
+                </div>
+                <button
+                  onClick={() => setPreviewCert(null)}
+                  className="p-1.5 rounded-lg bg-white/10 text-white hover:bg-white/20 cursor-pointer"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <img
+                src={previewCert.image_url}
+                alt={previewCert.title}
+                className="w-full h-auto rounded-lg"
+              />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
 }

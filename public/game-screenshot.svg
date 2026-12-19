@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <radialGradient id="bgGlow" cx="50%" cy="48%" r="65%">
+      <stop offset="0%" stop-color="#11224d"/>
+      <stop offset="55%" stop-color="#0a122c"/>
+      <stop offset="100%" stop-color="#050917"/>
+    </radialGradient>
+    <linearGradient id="cyanBeam" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0.7"/>
+    </linearGradient>
+    <linearGradient id="islandTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a6e"/>
+      <stop offset="100%" stop-color="#132347"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="675" fill="url(#bgGlow)"/>
+
+  <!-- Perspective 3D Horizon Grid -->
+  <g stroke="#38bdf8" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="220" x2="1200" y2="220"/>
+    <line x1="0" y1="280" x2="1200" y2="280"/>
+    <line x1="0" y1="355" x2="1200" y2="355"/>
+    <line x1="0" y1="450" x2="1200" y2="450"/>
+    <line x1="0" y1="570" x2="1200" y2="570"/>
+    <line x1="600" y1="160" x2="50" y2="675"/>
+    <line x1="600" y1="160" x2="320" y2="675"/>
+    <line x1="600" y1="160" x2="600" y2="675"/>
+    <line x1="600" y1="160" x2="880" y2="675"/>
+    <line x1="600" y1="160" x2="1150" y2="675"/>
+  </g>
+
+  <!-- 3D Glowing Energy Bridges -->
+  <g stroke="url(#cyanBeam)" stroke-width="8" stroke-linecap="round" opacity="0.85">
+    <line x1="600" y1="380" x2="275" y2="245"/>
+    <line x1="600" y1="380" x2="925" y2="245"/>
+    <line x1="600" y1="380" x2="265" y2="515"/>
+    <line x1="600" y1="380" x2="935" y2="515"/>
+  </g>
+
+  <!-- NW 3D Island: Solar Outpost -->
+  <g transform="translate(275,240)">
+    <polygon points="0,42 125,0 0,-42 -125,0" fill="#1b2e52" stroke="#fbbf24" stroke-width="2.5"/>
+    <polygon points="-125,0 0,42 0,68 -125,26" fill="#0f1b33"/>
+    <polygon points="125,0 0,42 0,68 125,26" fill="#091124"/>
+    <!-- 3D Solar Panels -->
+    <polygon points="-55,-8 -15,-22 -5,-4 -45,10" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+    <polygon points="5,-18 45,-32 55,-14 15,0" fill="#0284c7" stroke="#7dd3fc" stroke-width="1.5"/>
+  </g>
+
+  <!-- NE 3D Island: ERP Vault -->
+  <g transform="translate(925,240)">
+    <polygon points="0,42 125,0 0,-42 -125,0" fill="#15353a" stroke="#34d399" stroke-width="2.5"/>
+    <polygon points="-125,0 0,42 0,68 -125,26" fill="#0c2228"/>
+    <polygon points="125,0 0,42 0,68 125,26" fill="#07151a"/>
+    <!-- 3D Server Towers -->
+    <rect x="-42" y="-38" width="22" height="38" rx="2" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <rect x="-10" y="-45" width="22" height="45" rx="2" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <circle cx="-31" cy="-28" r="2.5" fill="#34d399"/>
+    <circle cx="1" cy="-34" r="2.5" fill="#fbbf24"/>
+  </g>
+
+  <!-- SW 3D Island: Physics Observatory -->
+  <g transform="translate(265,515)">
+    <polygon points="0,44 130,0 0,-44 -130,0" fill="#231c4c" stroke="#a78bfa" stroke-width="2.5"/>
+    <polygon points="-130,0 0,44 0,70 -130,26" fill="#151030"/>
+    <polygon points="130,0 0,44 0,70 130,26" fill="#0d0920"/>
+    <ellipse cx="0" cy="-12" rx="46" ry="16" fill="none" stroke="#c4b5fd" stroke-width="1.8"/>
+    <ellipse cx="0" cy="-12" rx="18" ry="34" fill="none" stroke="#38bdf8" stroke-width="1.4"/>
+  </g>
+
+  <!-- SE 3D Island: Client Harbor -->
+  <g transform="translate(935,515)">
+    <polygon points="0,44 130,0 0,-44 -130,0" fill="#152c4e" stroke="#38bdf8" stroke-width="2.5"/>
+    <polygon points="-130,0 0,44 0,70 -130,26" fill="#0e1e36"/>
+    <polygon points="130,0 0,44 0,70 130,26" fill="#081326"/>
+    <!-- Neon Audio Bars -->
+    <rect x="15" y="-34" width="7" height="28" fill="#e879f9"/>
+    <rect x="26" y="-44" width="7" height="38" fill="#38bdf8"/>
+    <rect x="37" y="-26" width="7" height="20" fill="#e879f9"/>
+    <rect x="-52" y="-24" width="40" height="18" fill="#0284c7" stroke="#bae6fd" stroke-width="1"/>
+  </g>
+
+  <!-- Central 3D Command Island -->
+  <g transform="translate(600,380)">
+    <polygon points="0,68 190,0 0,-68 -190,0" fill="url(#islandTop)" stroke="#38bdf8" stroke-width="3"/>
+    <polygon points="-190,0 0,68 0,104 -190,36" fill="#0d1b38"/>
+    <polygon points="190,0 0,68 0,104 190,36" fill="#081126"/>
+    <ellipse cx="0" cy="0" rx="95" ry="38" fill="none" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
+
+    <!-- 3D Character Jevon -->
+    <ellipse cx="0" cy="14" rx="22" ry="9" fill="#000000" opacity="0.45"/>
+    <ellipse cx="0" cy="14" rx="28" ry="12" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="-13" y="-22" width="26" height="28" rx="6" fill="#0ea5e9" stroke="#0f172a" stroke-width="2"/>
+    <rect x="-3" y="-19" width="6" height="16" fill="#fde047"/>
+    <circle cx="0" cy="-36" r="14" fill="#fcd5b5" stroke="#0f172a" stroke-width="2"/>
+    <path d="M-14,-38 A14,14 0 0,1 14,-38 Z" fill="#0f172a"/>
+    <rect x="-58" y="-76" width="116" height="22" rx="6" fill="#082f49" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="0" y="-61" text-anchor="middle" fill="#e0f2fe" font-family="monospace" font-weight="bold" font-size="12">JEVON • 3D REALM</text>
+  </g>
+
+  <!-- Top Left Game HUD Overlay -->
+  <rect x="28" y="24" width="320" height="66" rx="12" fill="#090d20" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <text x="46" y="49" fill="#38bdf8" font-family="monospace" font-weight="bold" font-size="13">3D OPERATIONS REALM • ECO-WEBGL</text>
+  <text x="46" y="72" fill="#cbd5e1" font-family="monospace" font-size="12">WASD / Click-to-Move • Q/E Rotate 3D</text>
+
+  <!-- Top Right Radar Minimap -->
+  <rect x="1018" y="24" width="154" height="104" rx="12" fill="#090d20" fill-opacity="0.88" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
+  <circle cx="1095" cy="76" r="5" fill="#ffffff" stroke="#38bdf8" stroke-width="2"/>
+  <circle cx="1052" cy="48" r="4" fill="#fbbf24"/>
+  <circle cx="1138" cy="48" r="4" fill="#34d399"/>
+  <circle cx="1052" cy="104" r="4" fill="#a78bfa"/>
+  <circle cx="1138" cy="104" r="4" fill="#38bdf8"/>
+</svg>
